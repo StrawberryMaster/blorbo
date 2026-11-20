@@ -42,6 +42,7 @@ Not sure which skin you want? Open **[preview.html](https://strawberrymaster.git
 | **Lilac** | Soft-ish lavender & cream | [`skins/lilac.css`](skins/lilac.css) |
 | **Medieval** | You've seen this one already. | [`skins/medieval.css`](skins/medieval.css) |
 | **Moss** | A muted forest-green theme | [`skins/moss.css`](skins/moss.css) |
+| **Neapolitan** | Strawberry, vanilla & chocolate ice-cream palette with polka dots | [`skins/neapolitan.css`](skins/neapolitan.css) |
 | **Pinstripe** | Has a diagonal pinstripe | [`skins/pinstripe.css`](skins/pinstripe.css) |
 | **Rose** | Light burgundy-rose theme. Not too far from the base skin | [`skins/rose.css`](skins/rose.css) |
 | **Snow Blue** | Ice-y blue colors everywhere | [`skins/snowblue.css`](skins/snowblue.css) |
