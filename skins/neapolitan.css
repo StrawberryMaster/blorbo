@@ -17,9 +17,6 @@
 /* global base & typography */
 body {
   background-color: var(--strawberry);
-  background-image: radial-gradient(var(--strawberry-soft) 15%, transparent 16%);
-  background-size: 28px 28px;
-  background-attachment: fixed;
   color: var(--chocolate);
   font-family: Georgia, serif;
   scrollbar-color: var(--chocolate) var(--strawberry-soft);
@@ -27,6 +24,12 @@ body {
 
 #outer {
   background-color: var(--strawberry);
+  background-image:
+    radial-gradient(var(--strawberry-soft) 15%, transparent 16%),
+    radial-gradient(var(--strawberry-soft) 15%, transparent 16%);
+  background-position: 0 0, 14px 14px;
+  background-size: 28px 28px;
+  background-attachment: fixed;
 }
 
 #inner,
@@ -59,8 +62,7 @@ hr {
 
 /* links & interactive states */
 a,
-a:link,
-#main a {
+a:link {
   color: var(--chocolate);
   text-decoration: none;
   border-bottom: 1px solid var(--chocolate-soft);
@@ -88,6 +90,9 @@ a:focus-visible {
   margin: 0 0 1em;
   padding: 0;
   font-size: 0.875em;
+  background-color: var(--chocolate);
+  background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(0, 0, 0, 0.12) 22px 24px);
+  color: var(--vanilla);
 }
 
 #header .heading a {
@@ -97,29 +102,34 @@ a:focus-visible {
   line-height: 1.75em;
 }
 
-#header .logo img {
+#header .heading a::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.3em;
+  border: 1px solid var(--vanilla);
+  border-radius: 50%;
+  background: conic-gradient(var(--strawberry-soft) 0 33.33%, var(--vanilla) 33.33% 66.66%, var(--chocolate) 66.66%);
+  vertical-align: -0.1em;
+}
+
+#header .logo {
   display: none;
 }
 
-#header .logo::before {
-  content: "";
-  display: inline-block;
-  width: 1.1em;
-  height: 1.1em;
-  margin-right: 0.25em;
-  border: 1px solid var(--chocolate);
-  border-radius: 50%;
-  background: conic-gradient(var(--strawberry-soft) 0 33.33%, var(--vanilla) 33.33% 66.66%, var(--chocolate) 66.66%);
-  vertical-align: -0.15em;
-}
-
-#header .primary,
-#header .menu {
+#header .primary {
   background-color: var(--chocolate);
   background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(0, 0, 0, 0.14) 22px 24px);
   box-shadow: none;
   padding: 0;
   width: 100%;
+}
+
+#header .menu {
+  background-color: var(--chocolate);
+  background-image: none;
+  box-shadow: none;
 }
 
 #header .menu li {
@@ -186,7 +196,7 @@ a:focus-visible {
   color: var(--chocolate);
   float: none;
   line-height: 1.6;
-  margin: 1.5em 0;
+  margin: 1.5em auto;
   padding: 1.25em 3%;
 }
 
@@ -243,6 +253,7 @@ a:focus-visible {
 .actions input[type="text"],
 .actions input {
   background-color: var(--vanilla);
+  background-image: none;
   border: 1px solid var(--chocolate);
   border-radius: 0.35em;
   color: var(--chocolate);
@@ -263,6 +274,7 @@ input[type="button"],
 input::file-selector-button,
 button {
   background-color: var(--chocolate);
+  background-image: none;
   border: 1px solid var(--chocolate);
   border-radius: 0.35em;
   box-shadow: none;
@@ -282,7 +294,9 @@ input::file-selector-button:hover,
 button:hover,
 button:focus {
   background-color: var(--berry);
+  background-image: none;
   border-color: var(--berry);
+  box-shadow: none;
   color: var(--vanilla);
 }
 
@@ -311,8 +325,10 @@ input,
 textarea,
 select {
   background-color: var(--vanilla);
+  background-image: none;
   border: 1px solid var(--chocolate);
   border-radius: 0.35em;
+  box-shadow: none;
   color: var(--chocolate);
   font-family: inherit;
   padding: 0.35em;
@@ -399,12 +415,6 @@ a.tag:visited {
   text-decoration: none;
 }
 
-a.tag:hover,
-a.tag:focus {
-  background-color: var(--chocolate);
-  color: var(--vanilla);
-}
-
 .commas li:has(a.tag, a[data-remote="true"]),
 .commas li a.tag {
   border: 0;
@@ -436,119 +446,159 @@ a.tag:focus {
 }
 
 /* flavour-coded tag categories */
-.warnings a.tag,
-.warnings a[data-remote="true"] {
+div:has(.commas) [class^="warning"] a.tag,
+div:has(.commas) [class^="warning"] a[data-remote="true"],
+.tags .warnings a.tag,
+.tags .warning a.tag {
   background-color: var(--strawberry-soft);
   color: var(--chocolate);
 }
 
-.relationships a.tag,
-.relationships a[data-remote="true"] {
+div:has(.commas) [class^="relationship"] a.tag,
+div:has(.commas) [class^="relationship"] a[data-remote="true"],
+.tags .relationships a.tag,
+.tags .relationship a.tag {
   background-color: var(--chocolate);
   color: var(--vanilla);
 }
 
-.characters a.tag,
-.characters a[data-remote="true"] {
+div:has(.commas) [class^="character"] a.tag,
+div:has(.commas) [class^="character"] a[data-remote="true"],
+.tags .characters a.tag,
+.tags .character a.tag {
   background-color: var(--chocolate);
   color: var(--strawberry-soft);
 }
 
+a.tag:hover,
+a.tag:focus,
+.commas li a.tag:hover,
+.commas li a.tag:focus {
+  background-color: var(--chocolate);
+  color: var(--vanilla);
+}
+
 /* flavour-coded icon badges */
-:where(.blurb ul.required-tags li a > span, .bookmark p.status a > span, .bookmark p.status .count, #symbols-key dl img, #bookmark-symbols-key img, img[src$="/images/skins/iconsets/default/rating-general-audience.png"], img[src$="/images/skins/iconsets/default/rating-teen.png"], img[src$="/images/skins/iconsets/default/rating-mature.png"], img[src$="/images/skins/iconsets/default/rating-explicit.png"], img[src$="/images/skins/iconsets/default/rating-notrated.png"], img[src$="/images/skins/iconsets/default/category-gen.png"], img[src$="/images/skins/iconsets/default/category-femslash.png"], img[src$="/images/skins/iconsets/default/category-het.png"], img[src$="/images/skins/iconsets/default/category-slash.png"], img[src$="/images/skins/iconsets/default/category-multi.png"], img[src$="/images/skins/iconsets/default/category-other.png"], img[src$="/images/skins/iconsets/default/category-none.png"], img[src$="/images/skins/iconsets/default/complete-yes.png"], img[src$="/images/skins/iconsets/default/complete-no.png"], img[src$="/images/skins/iconsets/default/warning-yes.png"], img[src$="/images/skins/iconsets/default/warning-no.png"], img[src$="/images/skins/iconsets/default/warning-choosenotto.png"], img[src$="/images/skins/iconsets/default/warning-external-work.png"], img[src$="/images/skins/iconsets/default/bookmark-rec.png"], img[src$="/images/skins/iconsets/default/bookmark-public.png"], img[src$="/images/skins/iconsets/default/bookmark-private.png"], img[src$="/images/skins/iconsets/default/bookmark-hidden.png"]) {
+.blurb ul.required-tags li a > span {
   box-sizing: border-box;
-  display: inline-block;
-  overflow: hidden;
   border: 1px solid var(--chocolate);
   border-radius: 50%;
-  background-color: var(--cream);
-  font-size: 0;
-  line-height: 0;
-  vertical-align: middle;
+}
+
+.blurb ul.required-tags li span.text {
+  border: 0;
+}
+
+.required-tags .rating-notrated,
+.required-tags .category-none,
+.required-tags .warning-no {
+  background: #EFE9E1;
+}
+
+.required-tags .rating-general-audience,
+.required-tags .category-gen,
+.required-tags .complete-yes {
+  background: #CDE8B4;
+}
+
+.required-tags .rating-teen,
+.required-tags .warning-choosenotto {
+  background: #FCE9A8;
+}
+
+.required-tags .rating-mature {
+  background: #F8CE9B;
+}
+
+.required-tags .rating-explicit,
+.required-tags .warning-yes,
+.required-tags .complete-no {
+  background: #F4A9B2;
+}
+
+.required-tags .category-femslash {
+  background: #F3C2E0;
+}
+
+.required-tags .category-het {
+  background: #F6B4BD;
+}
+
+.required-tags .category-slash,
+.required-tags .external-work {
+  background: #B8D4EE;
+}
+
+.required-tags .category-multi {
+  background: conic-gradient(#CDE8B4 0 25%, #D8C4EC 25% 50%, #F4A9B2 50% 75%, #B8D4EE 75%);
+}
+
+.required-tags .category-other {
+  background: #D8C4EC;
+}
+
+.bookmark .status span {
+  box-sizing: border-box;
+  border: 1px solid var(--chocolate);
+  border-radius: 50%;
+}
+
+.status .public,
+.status .rec {
+  background: #B8D4EE;
+}
+
+.status .private .text,
+.status .hidden {
+  background: #D8C4EC;
 }
 
 #symbols-key dl img,
-#bookmark-symbols-key img,
-img[src$="/images/skins/iconsets/default/rating-general-audience.png"],
-img[src$="/images/skins/iconsets/default/rating-teen.png"],
-img[src$="/images/skins/iconsets/default/rating-mature.png"],
-img[src$="/images/skins/iconsets/default/rating-explicit.png"],
-img[src$="/images/skins/iconsets/default/rating-notrated.png"],
-img[src$="/images/skins/iconsets/default/category-gen.png"],
-img[src$="/images/skins/iconsets/default/category-femslash.png"],
-img[src$="/images/skins/iconsets/default/category-het.png"],
-img[src$="/images/skins/iconsets/default/category-slash.png"],
-img[src$="/images/skins/iconsets/default/category-multi.png"],
-img[src$="/images/skins/iconsets/default/category-other.png"],
-img[src$="/images/skins/iconsets/default/category-none.png"],
-img[src$="/images/skins/iconsets/default/complete-yes.png"],
-img[src$="/images/skins/iconsets/default/complete-no.png"],
-img[src$="/images/skins/iconsets/default/warning-yes.png"],
-img[src$="/images/skins/iconsets/default/warning-no.png"],
-img[src$="/images/skins/iconsets/default/warning-choosenotto.png"],
-img[src$="/images/skins/iconsets/default/warning-external-work.png"],
-img[src$="/images/skins/iconsets/default/bookmark-rec.png"],
-img[src$="/images/skins/iconsets/default/bookmark-public.png"],
-img[src$="/images/skins/iconsets/default/bookmark-private.png"],
-img[src$="/images/skins/iconsets/default/bookmark-hidden.png"] {
+#bookmark-symbols-key img {
+  box-sizing: border-box;
   width: 0 !important;
   height: 0 !important;
-  padding: 12px 0 0 12px;
+  padding: 11px 0 0 11px;
+  border: 1px solid var(--chocolate);
+  border-radius: 50%;
+  background-color: var(--cream);
 }
 
-.rating-notrated,
-.category-none,
-.warning-no,
 img[src$="/images/skins/iconsets/default/rating-notrated.png"],
 img[src$="/images/skins/iconsets/default/category-none.png"],
 img[src$="/images/skins/iconsets/default/warning-no.png"] {
   background-color: #EFE9E1;
 }
 
-.rating-general-audience,
-.category-gen,
-.complete-yes,
 img[src$="/images/skins/iconsets/default/rating-general-audience.png"],
 img[src$="/images/skins/iconsets/default/category-gen.png"],
 img[src$="/images/skins/iconsets/default/complete-yes.png"] {
   background-color: #CDE8B4;
 }
 
-.rating-teen,
-.warning-choosenotto,
 img[src$="/images/skins/iconsets/default/rating-teen.png"],
 img[src$="/images/skins/iconsets/default/warning-choosenotto.png"] {
   background-color: #FCE9A8;
 }
 
-.rating-mature,
 img[src$="/images/skins/iconsets/default/rating-mature.png"] {
   background-color: #F8CE9B;
 }
 
-.rating-explicit,
-.warning-yes,
-.complete-no,
 img[src$="/images/skins/iconsets/default/rating-explicit.png"],
 img[src$="/images/skins/iconsets/default/warning-yes.png"],
 img[src$="/images/skins/iconsets/default/complete-no.png"] {
   background-color: #F4A9B2;
 }
 
-.category-femslash,
 img[src$="/images/skins/iconsets/default/category-femslash.png"] {
   background-color: #F3C2E0;
 }
 
-.category-het,
 img[src$="/images/skins/iconsets/default/category-het.png"] {
   background-color: #F6B4BD;
 }
 
-.category-slash,
-.external-work,
-.status .rec,
-.status .public,
 img[src$="/images/skins/iconsets/default/category-slash.png"],
 img[src$="/images/skins/iconsets/default/warning-external-work.png"],
 img[src$="/images/skins/iconsets/default/bookmark-rec.png"],
@@ -556,14 +606,10 @@ img[src$="/images/skins/iconsets/default/bookmark-public.png"] {
   background-color: #B8D4EE;
 }
 
-.category-multi,
 img[src$="/images/skins/iconsets/default/category-multi.png"] {
   background: conic-gradient(#CDE8B4 0 25%, #D8C4EC 25% 50%, #F4A9B2 50% 75%, #B8D4EE 75%);
 }
 
-.category-other,
-.status .private,
-.status .hidden,
 img[src$="/images/skins/iconsets/default/category-other.png"],
 img[src$="/images/skins/iconsets/default/bookmark-private.png"],
 img[src$="/images/skins/iconsets/default/bookmark-hidden.png"] {
@@ -700,6 +746,8 @@ fieldset fieldset.listbox {
 .listbox .index,
 .listbox .many {
   background-color: var(--biscuit);
+  background-image: none;
+  box-shadow: none;
 }
 
 #dashboard .secondary {
