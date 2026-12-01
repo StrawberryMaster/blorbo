@@ -20,7 +20,7 @@ And if you like this project, please consider [starring it](https://github.com/S
 7. Click **Submit**, then click **Use**!
 
 ## Previewing skins
-Not sure which skin you want? Open **[preview.html](https://strawberrymaster.github.io/blorbo/preview.html)** to see the catalog against a sample work page. Switch skins straight from the bar at the top, as the CSS is layered over a sample fic. Your choice is remembered, and you can share a specific skin with a `?skin=<name>.css` link(. )Note that there may be some differences between the preview and the actual skin.)
+Not sure which skin you want? Open **[preview.html](https://strawberrymaster.github.io/blorbo/preview.html)** to see the catalog against a sample work page. Switch skins straight from the bar at the top, as the CSS is layered over a sample fic. Your choice is remembered, and you can share a specific skin with a `?skin=<name>.css` link. (Note that there may be some differences between the preview and the actual skin.)
 
 ---
 
@@ -78,6 +78,7 @@ Not sure which skin you want? Open **[preview.html](https://strawberrymaster.git
 | **AOL** | Inspired by early 2000s AOL | [`skins/aol.css`](skins/aol.css) |
 | **Danny Phantom** | Ghost-ish white and green with some glow | [`skins/dannyphantom.css`](skins/dannyphantom.css) |
 | **Disco** | A dark-ish Disco Elysium skin | [`skins/disco.css`](skins/disco.css) |
+| **ESPN Page 2** | Retro sports-magazine look with red, charcoal & gold | [`skins/espnpage2.css`](skins/espnpage2.css) |
 | **IRC** | Retro mIRC/irssi terminal log theme | [`skins/irc.css`](skins/irc.css) |
 | **MySpace** | 2000s MySpace is back, baby! | [`skins/myspace.css`](skins/myspace.css) |
 | **New York Times** | A NYT-inspired stealth mode skin | [`skins/nytimes.css`](skins/nytimes.css) |

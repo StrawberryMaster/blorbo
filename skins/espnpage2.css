@@ -1,0 +1,393 @@
+/* Inspired by https://web.archive.org/web/20160918001846/https://www.espn.com/espn/page2/story?id=1250751
+ * @author: StrawberryMaster
+ */
+
+/* global variables */
+:root {
+  --page2-red: #a90d0b;
+  --page2-red-dark: #760805;
+  --page2-gold: #f2c744;
+  --page2-amber: #ffbb00;
+  --page2-paper: #fff3c4;
+  --page2-ink: #1c1b19;
+  --page2-charcoal: #292929;
+  --page2-muted: #e5dfcb;
+  --page2-border: #8b7960;
+}
+
+/* global base */
+body,
+#outer.wrapper {
+  background-color: var(--page2-gold);
+  background-image:
+    linear-gradient(rgba(242, 199, 68, 0.82), rgba(242, 199, 68, 0.82)),
+    url("/images/skins/textures/tiles/grey-canvas.jpg");
+  color: var(--page2-ink);
+}
+
+#inner.wrapper {
+  background-color: transparent;
+  background-image: radial-gradient(rgba(169, 13, 11, 0.15) 1px, transparent 1px);
+  background-size: 8px 8px;
+  padding: 0 1em 1.5em;
+  color: var(--page2-ink);
+}
+
+#main .heading,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+legend {
+  color: var(--page2-ink);
+}
+
+/* links & interactive states */
+#main a,
+a:link {
+  color: #68100d;
+}
+
+a:visited {
+  color: #542a27;
+}
+
+#main a:hover,
+#main a:focus {
+  background: var(--page2-red-dark);
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* header & navigation */
+#header {
+  position: relative;
+  margin: 0;
+  background-color: var(--page2-red);
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 6px,
+      transparent 6px,
+      transparent 14px
+    ),
+    linear-gradient(180deg, var(--page2-red) 0%, var(--page2-red-dark) 100%);
+  border-bottom: 4px solid var(--page2-amber);
+}
+
+#header .heading {
+  height: 6em;
+  display: flex;
+  align-items: center;
+  padding-left: 1em;
+}
+
+#header .heading a {
+  color: #ffffff;
+  font-size: 2.4em;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  text-shadow: 1px 2px 0 var(--page2-red-dark);
+}
+
+#header .logo {
+  filter: grayscale(1) brightness(0) invert(1);
+}
+
+#header .primary {
+  background-color: var(--page2-charcoal);
+  background-image:
+    linear-gradient(rgba(41, 41, 41, 0.55), rgba(41, 41, 41, 0.55)),
+    url("/images/skins/textures/tiles/black-noise.jpg");
+  border-bottom: 2px solid #111111;
+  box-shadow: none;
+}
+
+#header .primary > li > a,
+#header .primary .dropdown > a {
+  color: #ffffff !important;
+}
+
+#header .primary > li > a:hover,
+#header .primary > li > a:focus,
+#header .primary .dropdown:hover > a,
+#header .primary .open > a {
+  background: var(--page2-red-dark);
+  color: #ffffff !important;
+}
+
+#header .menu,
+#header .dropdown .menu,
+#greeting .menu {
+  background: var(--page2-charcoal);
+  border: 1px solid #111111;
+}
+
+#header .menu a,
+#greeting .menu a {
+  color: #ffffff !important;
+}
+
+#header .menu a:hover,
+#header .menu a:focus,
+#greeting .menu a:hover,
+#greeting .menu a:focus {
+  background: var(--page2-red-dark);
+  color: #ffffff !important;
+}
+
+/* greeting navigation & user controls */
+#greeting {
+  background-color: var(--page2-charcoal);
+  background-image:
+    linear-gradient(rgba(41, 41, 41, 0.55), rgba(41, 41, 41, 0.55)),
+    url("/images/skins/textures/tiles/black-noise.jpg");
+  border-bottom: 2px solid var(--page2-red);
+  color: #ffffff;
+}
+
+#greeting a,
+#greeting a.dropdown-toggle {
+  color: #ffffff;
+}
+
+#greeting a:hover,
+#greeting a:focus {
+  background: var(--page2-red-dark);
+  color: #ffffff;
+}
+
+/* main reading frame, workskin & readability */
+#main {
+  background-color: var(--page2-paper);
+  background-image:
+    linear-gradient(rgba(255, 243, 196, 0.91), rgba(255, 243, 196, 0.91)),
+    url("/images/skins/textures/tiles/grey-canvas.jpg");
+  border: 2px solid var(--page2-charcoal);
+  border-top: 7px solid var(--page2-amber);
+  box-shadow: inset 0 3px 0 var(--page2-red), 0 3px 0 rgba(41, 41, 41, 0.35);
+  margin-top: 1em;
+  padding-top: 1.25em;
+  color: var(--page2-ink);
+}
+
+#workskin,
+.userstuff,
+.comment blockquote {
+  background-color: var(--page2-paper);
+  color: var(--page2-ink);
+}
+
+#workskin {
+  line-height: 1.65;
+  padding: 1em;
+}
+
+#workskin h1,
+#workskin h2,
+#workskin h3,
+#workskin h4,
+#workskin h5,
+#workskin h6,
+#workskin p,
+#workskin li,
+#workskin dd,
+#workskin dt {
+  color: var(--page2-ink);
+}
+
+#workskin a {
+  color: #68100d;
+  text-decoration: underline;
+}
+
+/* action buttons & navigation controls */
+#main .actions a,
+#main .actions button,
+#main .action,
+#main input[type="submit"],
+#main input[type="button"],
+#main input[type="reset"],
+#main button {
+  background: var(--page2-red);
+  border: 1px solid var(--page2-red-dark);
+  color: #ffffff;
+}
+
+#main .actions a:hover,
+#main .actions a:focus,
+#main .actions button:hover,
+#main .actions button:focus,
+#main .action:hover,
+#main input[type="submit"]:hover,
+#main input[type="button"]:hover,
+#main input[type="reset"]:hover,
+#main button:hover {
+  background: var(--page2-red-dark);
+  color: #ffffff;
+}
+
+/* forms, fieldsets & inputs */
+fieldset,
+form dl,
+form blockquote.userstuff,
+input,
+select,
+textarea {
+  background: #fff9e6;
+  border: 1px solid #554b3b;
+  color: var(--page2-ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--page2-red);
+  outline-offset: 1px;
+}
+
+/* blurbs, tags & meta lists */
+li.blurb,
+.listbox,
+.listbox .index,
+dl.meta,
+#dashboard {
+  background: var(--page2-paper);
+  border: 1px solid var(--page2-border);
+  color: var(--page2-ink);
+}
+
+#main dl.meta,
+#main dl.stats,
+#main .stats,
+#main .byline,
+#main .datetime,
+#main .landmark {
+  color: var(--page2-ink);
+}
+
+.blurb .header,
+dl.meta {
+  border-bottom-color: var(--page2-border);
+}
+
+a.tag,
+.tags a,
+.blurb h4 a {
+  color: #68100d;
+}
+
+ul.tags li.warnings a.tag,
+.work .warning a.tag,
+dd.warning.tags a {
+  background: var(--page2-red-dark);
+  border: 1px solid #4d0806;
+  color: #ffffff !important;
+}
+
+.relationships .tag,
+.work .relationships a.tag,
+dd.relationship.tags a {
+  color: #542a27 !important;
+}
+
+.listbox .heading {
+  color: var(--page2-ink);
+}
+
+/* comments & thread layout */
+li.comment,
+.comment h4.byline {
+  background: var(--page2-paper);
+  border-color: var(--page2-border);
+  color: var(--page2-ink);
+}
+
+/* notices, alerts & popups */
+.notice,
+.comment_notice,
+.kudos_notice,
+ul.notes,
+.caution,
+.error,
+.comment_error,
+.kudos_error,
+.alert.flash,
+#modal {
+  background: var(--page2-charcoal);
+  border: 1px solid #111111;
+  color: #ffffff;
+}
+
+.notice a,
+.comment_notice a,
+.kudos_notice a,
+ul.notes a,
+.caution a,
+.error a,
+.comment_error a,
+.kudos_error a,
+.alert.flash a {
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* dashboard & footer */
+#dashboard .current,
+.current {
+  background: var(--page2-red-dark) !important;
+  color: #ffffff !important;
+}
+
+#footer {
+  background-color: var(--page2-charcoal);
+  background-image:
+    linear-gradient(rgba(41, 41, 41, 0.55), rgba(41, 41, 41, 0.55)),
+    url("/images/skins/textures/tiles/black-noise.jpg");
+  border-top: 4px solid var(--page2-red);
+  color: #ffffff;
+}
+
+#footer a,
+#footer .heading {
+  color: #ffffff;
+}
+
+#footer a:hover,
+#footer a:focus {
+  background: var(--page2-red-dark);
+  color: #ffffff;
+}
+
+.splash .module h3 {
+  border-bottom: 2px solid var(--page2-red);
+  color: var(--page2-ink);
+}
+
+.statistics .index li:nth-of-type(2n) {
+  background: var(--page2-muted);
+}
+
+/* mobile & responsive adjustments */
+@media (max-width: 700px) {
+  #inner.wrapper {
+    padding: 0 0.35em 1em;
+  }
+
+  #header .heading {
+    height: 5em;
+    padding-left: 0.5em;
+  }
+
+  #header .heading a {
+    font-size: 1.8em;
+  }
+
+  #workskin {
+    padding: 0.5em;
+  }
+}
