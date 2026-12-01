@@ -1,0 +1,367 @@
+/* From https://archiveofourown.org/works/97003896
+ * @author: hnybz
+ * adjusted for readability & other cleanups
+ */
+
+/* global variables & base typography */
+:root {
+  --blueberries-bg: #e8ecef;
+  --blueberries-panel: #ffffff;
+  --blueberries-soft: #dae9f0;
+  --blueberries-blue: #3a557d;
+  --blueberries-ink: #030b19;
+  --blueberries-border: #5a627d;
+}
+
+/* global base & typography */
+body,
+#outer.wrapper,
+#inner.wrapper,
+#main {
+  background-color: var(--blueberries-bg);
+  color: var(--blueberries-ink);
+}
+
+#main .heading,
+label,
+label.required {
+  color: var(--blueberries-blue);
+}
+
+/* links & interactive states */
+#main a,
+a:link,
+a:visited {
+  color: var(--blueberries-ink);
+}
+
+#main a:hover,
+#main a:focus {
+  background: #8190b3;
+  color: #030814;
+}
+
+/* header & navigation */
+#header {
+  position: relative;
+  background-color: var(--blueberries-bg);
+  background-image:
+    linear-gradient(rgba(232, 236, 239, 0.35), rgba(232, 236, 239, 0.35)),
+    url("https://m.media-amazon.com/images/I/91iyXJTassL._SL1500_.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+#header .heading {
+  height: 6em;
+  visibility: visible;
+}
+
+#header .heading a {
+  color: var(--blueberries-blue);
+}
+
+img.logo {
+  padding: 10px 70px 0 0;
+  width: 0;
+  height: 0;
+  background-image: url("https://dashboardicons.com/api/icons/external/simpleicons/archiveofourown/dark.png");
+  background-repeat: no-repeat;
+}
+
+#header .primary {
+  background: #c8d9e1;
+}
+
+#header .primary a,
+#header .actions a,
+#greeting a.dropdown-toggle {
+  color: var(--blueberries-blue) !important;
+}
+
+#header .dropdown .menu,
+#greeting .menu,
+#greeting .dropdown:hover > a {
+  background: var(--blueberries-bg);
+  color: var(--blueberries-ink);
+}
+
+#header #search .text,
+form.search input[type="text"],
+form.search input[type="submit"],
+.autocomplete div.dropdown ul {
+  background: var(--blueberries-bg) !important;
+  border: 1px solid var(--blueberries-border);
+  color: var(--blueberries-ink);
+}
+
+#header #search .text {
+  width: 8em;
+}
+
+#greeting .icon {
+  visibility: hidden;
+}
+
+span.submit.actions input.button {
+  display: none;
+}
+
+/* greeting navigation & user controls */
+#greeting a,
+#header .primary a {
+  color: var(--blueberries-blue);
+}
+
+/* workskin & reading readability */
+#workskin,
+#workskin p,
+#workskin li,
+#workskin dd,
+#workskin dt,
+#workskin h1,
+#workskin h2,
+#workskin h3,
+#workskin h4,
+#workskin h5,
+#workskin h6 {
+  color: var(--blueberries-ink);
+}
+
+#workskin {
+  line-height: 1.6;
+}
+
+.event .userstuff {
+  background: var(--blueberries-panel);
+  border: 1px solid var(--blueberries-border);
+}
+
+/* action buttons & navigation controls */
+#main .actions a,
+#main .actions button,
+#main input[type="submit"],
+#main input[type="button"],
+#main input[type="reset"],
+#main button {
+  background: var(--blueberries-blue);
+  border: 1px solid #263d60;
+  color: #ffffff;
+}
+
+#main .actions a:hover,
+#main .actions button:hover,
+#main input[type="submit"]:hover,
+#main input[type="button"]:hover,
+#main input[type="reset"]:hover,
+#main button:hover {
+  background: #263d60;
+  color: #ffffff;
+}
+
+/* forms, fieldsets & inputs */
+form dl,
+fieldset,
+fieldset fieldset,
+fieldset fieldset fieldset,
+fieldset fieldset dl dl,
+dd.hideme,
+form blockquote.userstuff,
+input,
+select,
+textarea {
+  background: var(--blueberries-soft);
+  border: 1px solid #030814;
+  color: var(--blueberries-ink);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--blueberries-blue);
+  outline-offset: 1px;
+}
+
+span.delete {
+  background: var(--blueberries-bg);
+}
+
+span.delete a {
+  color: #05213b !important;
+  font-weight: bold;
+}
+
+.autocomplete li.added,
+.post .meta dd ul li.added {
+  color: #05213b;
+}
+
+.ui-sortable li,
+.dynamic form,
+div.dynamic {
+  background: #7c95b6;
+  border: 1px solid #030814;
+}
+
+.dropdown,
+.listbox,
+fieldset fieldset.listbox {
+  background: #8d9fba;
+}
+
+form.verbose legend,
+.verbose form legend {
+  background: #7c95b6;
+  color: #05213b;
+}
+
+/* blurbs, tags & meta lists */
+li.blurb {
+  background: var(--blueberries-panel);
+  border: 1px solid #030814;
+}
+
+dl.meta {
+  border: 1px solid var(--blueberries-border);
+}
+
+#main dl.meta,
+#main dl.stats,
+#main .stats,
+#main .byline,
+#main .datetime,
+#main .landmark {
+  color: var(--blueberries-ink);
+}
+
+.listbox .index {
+  background: #c8d9e1;
+}
+
+ul.tags li.warnings a.tag,
+.work .warning a.tag,
+dd.warning.tags a {
+  border: 1px solid #d5e3ee;
+  border-radius: 5px;
+  color: #ffffff;
+  background: var(--blueberries-blue);
+  padding-right: 2px;
+}
+
+.relationships .tag,
+.work .relationships a.tag,
+dd.relationship.tags a {
+  background: none;
+  color: #263d60 !important;
+  font-weight: bold;
+}
+
+.blurb h4 a:visited {
+  color: #05213b !important;
+}
+
+.splash .favorite li:nth-of-type(2n + 1) a {
+  background: #a7b0c7;
+  color: #030b19;
+  font-weight: bold;
+  font-variant: small-caps;
+}
+
+.splash .favorite li:nth-of-type(2n + 2) a {
+  background: var(--blueberries-bg);
+  color: #3a2f5c;
+  font-size: 110%;
+  font-variant: small-caps;
+}
+
+.splash .favorite li:nth-of-type(2n + 1) a:hover,
+.splash .favorite li:nth-of-type(2n + 2) a:hover {
+  background: #d5e3ee;
+  color: #030b19;
+  font-weight: bold;
+}
+
+/* comments & thread layout */
+li.comment,
+.comment h4.byline {
+  border-color: var(--blueberries-border);
+}
+
+/* notices, alerts & popups */
+.notice,
+.comment_notice,
+.kudos_notice,
+ul.notes,
+.caution,
+.error,
+.comment_error,
+.kudos_error,
+.alert.flash {
+  background: var(--blueberries-blue);
+  border: none;
+  color: #ffffff;
+}
+
+.notice a,
+.comment_notice a,
+.kudos_notice a,
+ul.notes a,
+.caution a,
+.error a,
+.comment_error a,
+.kudos_error a,
+.alert.flash a {
+  color: #ffffff;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* dashboard & footer */
+.current,
+#dashboard .current {
+  background: #d5e3ee !important;
+  border-radius: 5px;
+  color: var(--blueberries-blue) !important;
+}
+
+#dashboard.own {
+  border-top: 5px solid #6c7f91;
+  border-bottom: 5px solid #6c7f91;
+}
+
+#dashboard a:hover {
+  background: var(--blueberries-panel);
+  color: #030814 !important;
+}
+
+#footer {
+  background-color: var(--blueberries-bg);
+  background-image:
+    linear-gradient(rgba(232, 236, 239, 0.86), rgba(232, 236, 239, 0.86)),
+    url("https://m.media-amazon.com/images/I/91iyXJTassL._SL1500_.jpg");
+  background-position: center center;
+  border-top: 3px solid var(--blueberries-blue);
+}
+
+#footer a,
+#footer .heading {
+  color: var(--blueberries-blue);
+}
+
+.splash .module h3 {
+  color: var(--blueberries-ink);
+  border-bottom: 2px solid #7c9fb6;
+}
+
+.statistics .index li:nth-of-type(2n),
+.javascript {
+  background: #7c95b6;
+}
+
+/* mobile & responsive adjustments */
+@media (max-width: 700px) {
+  #header .heading {
+    height: 5em;
+  }
+}

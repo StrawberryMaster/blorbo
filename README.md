@@ -29,6 +29,7 @@ Not sure which skin you want? Open **[preview.html](https://strawberrymaster.git
 | Skin name | Description | Links |
 | :--- | :--- | :--- |
 | **Backrooms** | Inspired by the movie of same name | [`skins/backrooms.css`](skins/backrooms.css) |
+| **Blueberries** | No actual blueberries, but a nice blue palette | [`skins/blueberries.css`](skins/blueberries.css) |
 | **Dune** | Beige-ish forest hill under a pale moon | [`skins/dune.css`](skins/dune.css) |
 | **Facebook** | Based off the original thefacebook palette | [`skins/facebook.css`](skins/facebook.css) |
 | **Fileteado Porteño** | Ornate Argentine fileteado frames | [`skins/fileteado.css`](skins/fileteado.css) |
