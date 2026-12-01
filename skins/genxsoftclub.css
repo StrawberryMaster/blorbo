@@ -1,0 +1,391 @@
+/* Inspired by the indigo, violet & acid-lime palette of Exquisite Corpse's cover
+ * @author: StrawberryMaster
+ * Original CSS-only interpretation; no cover artwork used
+ */
+
+/* global variables & base typography */
+:root {
+  --club-bg: #171728;
+  --club-deep: #10101d;
+  --club-panel: #23223b;
+  --club-raised: #302e50;
+  --club-violet: #77719f;
+  --club-lime: #d8e86a;
+  --club-text: #f0eef7;
+  --club-muted: #d0cce2;
+  --club-border: #625d83;
+}
+
+/* global base & typography */
+html,
+body,
+#outer,
+#outer.wrapper,
+#inner,
+#inner.wrapper,
+#main {
+  background-color: var(--club-bg);
+  color: var(--club-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+legend {
+  color: var(--club-lime);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.heading {
+  color: var(--club-lime);
+}
+
+/* links & interactive states */
+#main a,
+a:link {
+  color: var(--club-lime);
+}
+
+a:visited {
+  color: #c3bce9;
+}
+
+#main a:hover,
+#main a:focus,
+a:hover,
+a:focus {
+  background: var(--club-raised);
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* header & navigation */
+#header {
+  position: relative;
+  background-color: var(--club-deep);
+  background-image:
+    radial-gradient(ellipse at 72% 18%, rgba(119, 113, 159, 0.4), transparent 56%),
+    linear-gradient(145deg, #282541, var(--club-deep) 72%);
+  border-bottom: 3px solid var(--club-lime);
+}
+
+#header .heading {
+  height: 7em;
+  display: flex;
+  align-items: center;
+  padding-left: 1em;
+  font-family: inherit;
+}
+
+#header .heading a {
+  color: rgb(216 232 106);
+  font-family: inherit;
+}
+
+#header .logo {
+  filter: invert(79%) sepia(78%) saturate(291%) hue-rotate(15deg) brightness(99%) contrast(95%);
+}
+
+#header .primary {
+  background: var(--club-deep);
+  border-bottom: 1px solid var(--club-border);
+  box-shadow: none;
+}
+
+#header .primary > li > a,
+#header .primary .dropdown > a {
+  color: var(--club-text) !important;
+}
+
+#header .primary > li > a:hover,
+#header .primary > li > a:focus,
+#header .primary .dropdown:hover > a,
+#header .primary .open > a {
+  background: var(--club-raised);
+  color: var(--club-lime) !important;
+}
+
+#header .menu,
+#header .dropdown .menu,
+#greeting .menu {
+  background: var(--club-panel);
+  border: 1px solid var(--club-border);
+}
+
+#header .menu a,
+#greeting .menu a {
+  color: var(--club-text) !important;
+}
+
+#header .menu a:hover,
+#header .menu a:focus,
+#greeting .menu a:hover,
+#greeting .menu a:focus {
+  background: var(--club-raised);
+  color: var(--club-lime) !important;
+}
+
+/* greeting navigation & user controls */
+#greeting {
+  background: var(--club-deep);
+  border-bottom: 1px solid var(--club-border);
+  color: var(--club-text);
+}
+
+#greeting a,
+#greeting a.dropdown-toggle {
+  color: var(--club-text);
+}
+
+#greeting a:hover,
+#greeting a:focus {
+  background: var(--club-raised);
+  color: var(--club-lime);
+}
+
+/* workskin & reading readability */
+#workskin,
+#workskin .userstuff,
+#workskin .preface,
+#workskin .chapter,
+#workskin .notes,
+.comment blockquote {
+  background: var(--club-panel);
+  color: var(--club-text);
+}
+
+#workskin {
+  line-height: 1.7;
+  padding: 1.25em;
+}
+
+#workskin h1,
+#workskin h2,
+#workskin h3,
+#workskin h4,
+#workskin h5,
+#workskin h6 {
+  color: var(--club-lime);
+  letter-spacing: 0.04em;
+}
+
+#workskin p,
+#workskin li,
+#workskin dd,
+#workskin dt {
+  color: var(--club-text);
+}
+
+#workskin a {
+  color: var(--club-lime);
+  text-decoration: underline;
+}
+
+/* action buttons & navigation controls */
+#main .actions a,
+#main .actions button,
+#main .action,
+#main input[type="submit"],
+#main input[type="button"],
+#main input[type="reset"],
+#main button {
+  background: #48436a;
+  border: 1px solid #8e87b4;
+  color: #ffffff;
+}
+
+#main .actions a:hover,
+#main .actions a:focus,
+#main .actions button:hover,
+#main .actions button:focus,
+#main .action:hover,
+#main input[type="submit"]:hover,
+#main input[type="button"]:hover,
+#main input[type="reset"]:hover,
+#main button:hover {
+  background: var(--club-lime);
+  border-color: var(--club-lime);
+  color: var(--club-deep);
+}
+
+/* forms, fieldsets & inputs */
+fieldset,
+form dl,
+form blockquote.userstuff,
+input,
+select,
+textarea {
+  background: #25243d;
+  border: 1px solid #8e87b4;
+  color: var(--club-text);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--club-lime);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--club-lime);
+  outline-offset: 2px;
+}
+
+/* blurbs, tags & meta lists */
+li.blurb,
+.listbox,
+.listbox .index,
+dl.meta,
+#dashboard {
+  background: var(--club-panel);
+  border: 1px solid var(--club-border);
+  color: var(--club-text);
+}
+
+li.blurb {
+  border-left: 4px solid var(--club-violet);
+}
+
+#main dl.meta,
+#main dl.stats,
+#main .stats,
+#main .byline,
+#main .datetime,
+#main .landmark {
+  color: var(--club-muted);
+}
+
+.blurb .header,
+dl.meta {
+  border-color: var(--club-border);
+}
+
+a.tag,
+.tags a {
+  background: var(--club-raised);
+  border: 1px solid #716b98;
+  color: var(--club-text) !important;
+}
+
+a.tag:hover,
+.tags a:hover {
+  background: var(--club-lime);
+  color: var(--club-deep) !important;
+}
+
+.relationships .tag,
+.work .relationships a.tag,
+dd.relationship.tags a {
+  color: var(--club-lime) !important;
+}
+
+ul.tags li.warnings a.tag,
+.work .warning a.tag,
+dd.warning.tags a {
+  background: #61334f;
+  border-color: #b7789f;
+  color: #ffffff !important;
+}
+
+/* comments & thread layout */
+li.comment,
+.comment .userstuff,
+.comment h4.byline {
+  background: var(--club-panel);
+  border-color: var(--club-border);
+  color: var(--club-text);
+}
+
+li.comment.even,
+.thread .even {
+  background: var(--club-panel);
+  color: var(--club-text);
+}
+
+/* notices, alerts & popups */
+.notice,
+.comment_notice,
+.kudos_notice,
+ul.notes,
+.caution,
+.error,
+.comment_error,
+.kudos_error,
+.alert.flash,
+#modal {
+  background: #302e50;
+  border: 1px solid #827ba8;
+  color: #ffffff;
+}
+
+.notice a,
+.comment_notice a,
+.kudos_notice a,
+ul.notes a,
+.caution a,
+.error a,
+.comment_error a,
+.kudos_error a,
+.alert.flash a {
+  color: var(--club-lime);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.alert.flash,
+.error,
+.comment_error,
+.kudos_error {
+  background: #512b43;
+  border-color: #b7789f;
+}
+
+/* dashboard & footer */
+#dashboard .current,
+.current {
+  background: var(--club-lime) !important;
+  color: var(--club-deep) !important;
+}
+
+#footer {
+  background: var(--club-deep);
+  border-top: 3px solid var(--club-violet);
+  color: var(--club-text);
+}
+
+#footer a,
+#footer .heading {
+  color: var(--club-lime);
+}
+
+#footer a:hover,
+#footer a:focus {
+  background: var(--club-raised);
+  color: #ffffff;
+}
+
+.splash .module h3 {
+  border-bottom: 1px solid var(--club-border);
+  color: var(--club-lime);
+}
+
+.statistics .index li:nth-of-type(2n) {
+  background: #302e50;
+}
+
+/* mobile & responsive adjustments */
+@media (max-width: 700px) {
+  #header .heading {
+    height: 5.5em;
+    padding-left: 0.5em;
+  }
+
+  #workskin {
+    padding: 0.75em;
+  }
+}
