@@ -1,0 +1,1424 @@
+/* From https://archiveofourown.org/works/73523201
+ * @author: Geekly (Genly)
+ * adjusted for readability & other cleanups
+ */
+
+/* global variables & base typography */
+:root {
+  --cc-cream: #f8efde;
+  --cc-input: #f3efec;
+  --cc-ink: #353273;
+  --cc-violet: #454173;
+  --cc-violet-mid: #5a568a;
+  --cc-violet-soft: #6a679b;
+  --cc-visited: #5b568c;
+  --cc-pink: #f2ccec;
+  --cc-pink-deep: #e0baed;
+  --cc-blue: #ceddf8;
+  --cc-lavender: #bcb5db;
+  --cc-red: #990000;
+  --cc-border: #6a679b;
+  --cc-button-border: #7d6a9e;
+}
+
+/* global base & typography */
+html,
+body,
+#outer,
+#inner,
+#main {
+  background-color: var(--cc-cream);
+  color: var(--cc-ink);
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--cc-violet-soft);
+}
+
+h5,
+h6 {
+  color: var(--cc-violet);
+}
+
+h3,
+.userstuff h3 {
+  border-bottom: 0.25em double var(--cc-violet-soft);
+}
+
+hr,
+.userstuff hr {
+  border: 1px solid var(--cc-violet-soft);
+}
+
+.wrapper {
+  box-shadow: none;
+}
+
+::selection {
+  background: var(--cc-pink-deep);
+  color: var(--cc-ink);
+}
+
+::-moz-selection {
+  background: var(--cc-pink-deep);
+  color: var(--cc-ink);
+}
+
+/* links & interactive states */
+#main a,
+#main a:link {
+  color: var(--cc-violet);
+}
+
+#main a:visited {
+  color: var(--cc-visited);
+}
+
+#main a:hover,
+#main a:focus {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+  text-decoration: none;
+}
+
+#main .userstuff a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#main table a:visited {
+  color: var(--cc-ink);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--cc-violet);
+  outline-offset: 2px;
+}
+
+/* header & navigation */
+#header {
+  background: var(--cc-pink);
+}
+
+#header a,
+#header a:visited {
+  color: var(--cc-ink);
+}
+
+#header .heading a {
+  color: var(--cc-red);
+}
+
+#header .primary {
+  background: var(--cc-violet-mid);
+  border-bottom: 1px solid var(--cc-ink);
+  box-shadow: none;
+}
+
+#header .primary a,
+#header .primary a:visited {
+  color: var(--cc-cream);
+}
+
+#header .primary a:hover,
+#header .primary a:focus,
+#header .primary .open a,
+#header .primary .dropdown:hover a,
+#header .primary .dropdown a:focus {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+#header .actions a:hover,
+#header .actions a:focus,
+#header .dropdown:hover a,
+#header .open a {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+#header .menu,
+#small_login {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+  box-shadow: 0 2px 4px rgba(53, 50, 115, 0.25);
+}
+
+#header .menu a,
+#header .menu a:link,
+#header .menu a:visited,
+#header .primary .menu a {
+  background: transparent;
+  color: var(--cc-ink);
+}
+
+#header .menu a:hover,
+#header .menu a:focus,
+#header .dropdown .menu a:hover,
+#header .dropdown .menu a:focus {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+#header .menu li {
+  border-bottom: 1px solid var(--cc-violet-soft);
+}
+
+#header .menu li:last-child {
+  border-bottom: 0;
+}
+
+#header .user a,
+#header .user a.dropdown-toggle,
+#header .user a.dropdown-toggle:link,
+#header .user a.dropdown-toggle:visited {
+  color: var(--cc-red);
+}
+
+#header .user a:hover,
+#header .user a:focus,
+#header .user a.dropdown-toggle:hover,
+#header .user a.dropdown-toggle:link:hover,
+#header .user a.dropdown-toggle:visited:hover {
+  background: var(--cc-pink-deep);
+  color: var(--cc-red);
+}
+
+#header #search .button {
+  background: var(--cc-pink);
+  border: 1px solid var(--cc-button-border);
+  color: var(--cc-ink);
+}
+
+#header #search .button:hover,
+#header #search .button:focus {
+  background: var(--cc-pink-deep);
+  color: var(--cc-ink);
+}
+
+#header #search input:focus {
+  background-color: var(--cc-input);
+  border-color: var(--cc-ink);
+}
+
+#header h2.collections {
+  height: 150px;
+  border-top: 0;
+  background-color: transparent;
+  color: inherit;
+}
+
+/* greeting navigation & user controls */
+#greeting a,
+#greeting .dropdown-toggle {
+  color: var(--cc-red);
+}
+
+#greeting a:hover,
+#greeting a:focus,
+#greeting .dropdown-toggle:hover {
+  background: var(--cc-pink-deep);
+  color: var(--cc-red);
+}
+
+#greeting .actions a {
+  background: transparent;
+  border: 0;
+  padding: 0.25em 0.75em;
+  color: var(--cc-red);
+}
+
+#greeting .dropdown .menu a {
+  background: transparent;
+  color: var(--cc-ink);
+}
+
+#greeting .dropdown .menu a:hover,
+#greeting .dropdown .menu a:focus {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+#small_login {
+  border: 2px solid var(--cc-border);
+}
+
+#small_login .action {
+  background: var(--cc-pink);
+  border: 1px solid var(--cc-button-border);
+  color: var(--cc-ink);
+}
+
+/* workskin & reading readability */
+#workskin {
+  color: var(--cc-ink);
+  line-height: 1.6;
+}
+
+#workskin,
+#workskin p,
+#workskin li,
+#workskin dd,
+#workskin dt,
+.userstuff {
+  color: var(--cc-ink);
+}
+
+#workskin #work_endnotes,
+#workskin .preface .notes,
+#workskin .preface .summary {
+  background: transparent;
+  font-size: 95%;
+}
+
+blockquote,
+.userstuff blockquote {
+  border-color: var(--cc-violet-soft);
+  color: var(--cc-ink);
+}
+
+span.symbol {
+  vertical-align: middle;
+  line-height: 1.5;
+  font-size: 1em;
+}
+
+span.question {
+  background: var(--cc-pink);
+  border-color: var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+#main a.help.symbol:hover,
+#main a.help.question:hover {
+  background: none;
+  border-bottom: 0;
+}
+
+/* action buttons & navigation controls */
+#main .actions a,
+#main .actions a:link,
+#main .actions a:visited,
+#main .actions button,
+#main .actions input,
+#main .actions label,
+#main .action,
+#main .action a,
+#main .action a:link,
+#main .action a:visited,
+#main input[type="submit"],
+#main button,
+#modal .actions a,
+#modal .actions input,
+#modal input[type="submit"],
+#modal button,
+#small_login input[type="submit"],
+button,
+#main .current {
+  background: var(--cc-pink);
+  border: 1px solid var(--cc-button-border);
+  border-radius: 3px;
+  box-shadow: none;
+  color: var(--cc-ink);
+  height: auto;
+  padding: 0.3em 0.55em;
+}
+
+#main .actions input[type="checkbox"],
+#main .actions input[type="radio"],
+#modal .actions input[type="checkbox"],
+#modal .actions input[type="radio"] {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+#main .actions a:hover,
+#main .actions a:focus,
+#main .actions a:visited:hover,
+#main .actions button:hover,
+#main .actions button:focus,
+#main .actions input:hover,
+#main .actions input:focus,
+#main .actions label:hover,
+#main .actions label:focus,
+#main input[type="submit"]:hover,
+#main input[type="submit"]:focus,
+#main button:hover,
+#main button:focus,
+#modal .actions a:hover,
+#modal .actions a:focus,
+#modal .actions input:hover,
+#modal .actions input:focus,
+#modal input[type="submit"]:hover,
+#modal input[type="submit"]:focus,
+#modal button:hover,
+#modal button:focus,
+#small_login input[type="submit"]:hover,
+#small_login input[type="submit"]:focus,
+button:hover,
+button:focus,
+label.action:hover,
+label.action:focus,
+.action a:hover,
+.action a:focus,
+.action:hover,
+.action:focus {
+  background: var(--cc-pink-deep);
+  border-color: var(--cc-border);
+  box-shadow: inset 1px 1px 2px var(--cc-border);
+  color: var(--cc-ink);
+}
+
+#main .actions a:active,
+#main .current,
+#main a.current,
+#main a:link.current,
+.current a:visited,
+#dashboard .current {
+  background: var(--cc-violet-mid);
+  border-color: var(--cc-ink);
+  box-shadow: inset 1px 1px 2px var(--cc-ink);
+  color: var(--cc-cream);
+}
+
+#main .current a,
+#main .current a:link,
+#main .current a:visited,
+#main .current span {
+  background: transparent;
+  color: var(--cc-cream);
+}
+
+a.action.modal-closer:hover,
+a.advanced_skin_open.action.hidden:hover,
+a.advanced_skin_close.action.hidden:hover {
+  background: var(--cc-pink);
+  border-color: var(--cc-ink);
+  box-shadow: inset 1px 1px 2px var(--cc-ink);
+  color: var(--cc-ink);
+}
+
+.work.navigation .download,
+.javascript .work.navigation .download .secondary,
+.secondary,
+#dashboard .secondary {
+  background: var(--cc-cream);
+  border: 1px solid var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+label.action {
+  padding: 0.3em 0.45em;
+}
+
+.filters .submit input {
+  background: var(--cc-pink);
+}
+
+.filters .expander {
+  color: var(--cc-violet);
+}
+
+/* forms, fieldsets & inputs */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+textarea,
+select,
+#header input[type="text"],
+#header input[type="search"] {
+  background-color: var(--cc-input);
+  background-image: none;
+  border: 1px solid var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="url"]:focus,
+input[type="number"]:focus,
+textarea:focus,
+select:focus {
+  background-color: var(--cc-input);
+  border-color: var(--cc-ink);
+  outline: 2px solid var(--cc-violet-soft);
+  outline-offset: 1px;
+}
+
+input[type="file"] {
+  background-color: transparent;
+  border-color: var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+  opacity: 0.85;
+}
+
+fieldset,
+form dl,
+fieldset dl dl,
+fieldset fieldset,
+fieldset fieldset fieldset,
+fieldset fieldset dl dl,
+.listbox,
+.listbox .index,
+fieldset fieldset.listbox,
+li.blurb,
+dd.hideme,
+form blockquote.userstuff,
+form dt,
+form.single fieldset,
+dl.meta,
+dl.index dt,
+dl.index dd,
+.faq .example,
+.guideline .example {
+  background-color: transparent;
+  border-color: var(--cc-border);
+  box-shadow: none;
+}
+
+fieldset,
+fieldset fieldset,
+fieldset fieldset.listbox,
+.listbox.group {
+  border: 1px solid var(--cc-border);
+}
+
+form.filters fieldset {
+  background: var(--cc-blue);
+  border: 1px solid var(--cc-border);
+  color: var(--cc-ink);
+}
+
+dl.work.meta.group,
+dl.series.meta.group {
+  background-color: var(--cc-blue);
+  border-color: var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+form.verbose legend,
+.verbose form legend {
+  background: var(--cc-violet-mid);
+  border: 1px solid var(--cc-ink);
+  box-shadow: none;
+  color: var(--cc-cream);
+}
+
+.autocomplete div.dropdown ul {
+  background: var(--cc-pink);
+  border: 1px solid var(--cc-border);
+  color: var(--cc-ink);
+}
+
+form li ul.autocomplete li.input {
+  border: 0;
+}
+
+.autocomplete .dropdown ul li:hover,
+.autocomplete .dropdown li.selected {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+.required .autocomplete,
+.autocomplete .notice {
+  color: var(--cc-ink);
+}
+
+.autocomplete .notice {
+  margin-top: 0 !important;
+  margin-bottom: 0;
+  background-color: var(--cc-pink);
+}
+
+p.character_counter,
+form dd.required,
+.footnote {
+  color: var(--cc-violet);
+}
+
+.post .required .warnings {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+.tag,
+.required .tag {
+  color: var(--cc-violet);
+  padding: 4px;
+}
+
+.draft {
+  border: 3px dashed var(--cc-border);
+}
+
+.own,
+.draft,
+.draft .wrapper,
+.unread,
+.child,
+.unwrangled,
+.unreviewed {
+  background: none;
+  box-shadow: none;
+}
+
+form.simple.search input[type="text"] {
+  background: var(--cc-input);
+  border: 1px solid var(--cc-border);
+  margin-right: 5px;
+  margin-left: 4px;
+  max-width: 11em;
+}
+
+/* blurbs, tags & meta lists */
+ul.tags,
+ul.tags.commas,
+ul.commas {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+li.blurb {
+  background: transparent;
+  border: 1px solid var(--cc-border);
+}
+
+dl.meta {
+  background: transparent;
+  border-color: var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.blurb .header .heading,
+.blurb .header ul {
+  border: 0;
+  color: var(--cc-violet);
+  width: auto;
+}
+
+.blurb .header .heading img,
+.preface h2.title img,
+h2.heading img {
+  content: url("https://genly.org/wp-content/uploads/2026/04/lock-grey-dark.png");
+}
+
+#main a.tag,
+#main a.tag:link {
+  background: transparent;
+  color: var(--cc-violet);
+}
+
+#main a.tag:visited {
+  color: var(--cc-visited);
+}
+
+#main a.tag:hover,
+#main a.tag:focus {
+  background: var(--cc-pink);
+  border-bottom: 1px solid var(--cc-violet-soft);
+  color: var(--cc-ink);
+}
+
+#main li.relationships a,
+#main dd.relationship a,
+#main .work .wrapper li.relationships a,
+#main .work .wrapper dd.relationship a,
+#main .works-show .wrapper li.relationships a,
+#main .works-show .wrapper dd.relationship a {
+  background: var(--cc-blue);
+  border-bottom: 1px solid transparent;
+  color: var(--cc-ink);
+}
+
+#main li.relationships a:hover,
+#main li.relationships a:focus,
+#main dd.relationship a:hover,
+#main dd.relationship a:focus,
+#main .work .wrapper li.relationships a:hover,
+#main .work .wrapper dd.relationship a:hover,
+#main .works-show .wrapper li.relationships a:hover,
+#main .works-show .wrapper dd.relationship a:hover {
+  background: var(--cc-pink);
+  border-bottom: 1px solid var(--cc-violet-soft);
+  color: var(--cc-ink);
+}
+
+span.delete {
+  box-shadow: none;
+}
+
+#main .delete a,
+#main span.delete a,
+#main dd.relationship span.delete a,
+#main li.relationships span.delete a {
+  background: var(--cc-pink);
+  border-radius: 0.9em;
+  box-shadow: none;
+  color: var(--cc-ink);
+  padding: 0 0.35em 0.15em 0.325em;
+}
+
+#main .delete a:hover,
+#main span.delete a:hover,
+#main dd.relationship span.delete a:hover,
+#main li.relationships span.delete a:hover {
+  background: var(--cc-blue);
+  border: 0;
+  color: var(--cc-ink);
+}
+
+#main .listbox .heading {
+  width: 100%;
+}
+
+#main .listbox h3.heading,
+#main .listbox h3.heading a,
+#main .listbox h3.heading a:link,
+#main .listbox h3.heading a:visited {
+  background: var(--cc-blue);
+  border-bottom: 0.25em double var(--cc-border);
+  color: var(--cc-ink);
+  width: 100%;
+}
+
+#main .listbox h3.heading a:hover,
+#main .listbox h3.heading a:focus {
+  background: var(--cc-pink);
+  border-bottom: 1px solid var(--cc-violet-soft);
+  color: var(--cc-ink);
+}
+
+#main .listbox h4.heading,
+#main .listbox h4.heading a,
+#main .listbox h4.heading a:link,
+#main .listbox h4.heading a:visited {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+  width: 100%;
+}
+
+#main .listbox h4.heading a:hover,
+#main .listbox h4.heading a:focus {
+  background: var(--cc-pink);
+  border-bottom: 1px solid var(--cc-violet-soft);
+  color: var(--cc-ink);
+}
+
+#main .listbox h5.heading,
+#main .fandom.listbox h5.heading {
+  background: var(--cc-blue);
+  border-bottom: 1px solid var(--cc-border);
+  color: var(--cc-ink);
+  width: 100%;
+}
+
+#main .toggled h4.heading,
+#main .dynamic h4.heading,
+#main .toggled h5.heading,
+#main .dynamic h5.heading {
+  background: transparent;
+}
+
+#main .listbox .heading .action a,
+#main .listbox .heading .action a:link,
+#main .listbox .heading .action a:hover,
+#main .listbox .heading .action a:visited,
+#main .listbox .heading .actions a,
+#main .listbox .heading .actions a:link,
+#main .listbox .heading .actions a:hover,
+#main .listbox .heading .actions a:visited,
+#main .listbox .heading span.actions a,
+#main .listbox .heading span.actions a:link,
+#main .listbox .heading span.actions a:hover,
+#main .listbox .heading span.actions a:visited {
+  background: transparent;
+  border: 0;
+  color: var(--cc-ink);
+}
+
+#main .listbox h3.heading .action a,
+#main .listbox h3.heading .action a:link,
+#main .listbox h3.heading .action a:visited {
+  background: transparent;
+  border: 0;
+  color: var(--cc-ink);
+}
+
+#main .listbox h5.heading .actions a,
+#main .listbox h5.heading .actions a:link,
+#main .listbox h5.heading .actions a:visited {
+  background: transparent;
+  color: var(--cc-ink);
+  font-weight: bold;
+}
+
+table {
+  background: var(--cc-lavender);
+  border: 1px solid var(--cc-ink);
+  color: var(--cc-ink);
+}
+
+thead tr th,
+.creatorships tbody tr th {
+  background: var(--cc-lavender);
+  color: var(--cc-ink);
+}
+
+th {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+td #challenge_summary {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+table,
+thead,
+tfoot,
+tbody tr,
+th,
+td {
+  border: 1px solid var(--cc-ink);
+}
+
+tbody tr:hover,
+tr:hover,
+td:hover {
+  background: var(--cc-pink);
+}
+
+.userstuff tbody tr:hover,
+.userstuff tr:hover,
+.userstuff th:hover,
+.userstuff td:hover {
+  background: transparent;
+  border: none;
+}
+
+#main .creatorships a,
+#main .creatorships a:link,
+#main .creatorships a:visited {
+  color: var(--cc-ink);
+}
+
+span.unread,
+span.replied,
+span.claimed,
+.actions span.defaulted {
+  background: var(--cc-blue);
+  border: 1px solid var(--cc-border);
+  color: var(--cc-ink);
+}
+
+span.unread {
+  font-weight: bold;
+}
+
+span.offered,
+span.replied,
+.nominations .approved {
+  color: var(--cc-ink);
+}
+
+span.requested,
+.nominations .rejected {
+  color: var(--cc-red);
+}
+
+span.offered.requested {
+  color: var(--cc-ink);
+}
+
+.thread .odd {
+  background: transparent;
+}
+
+.thread .even {
+  background: var(--cc-blue);
+}
+
+.reading h4.viewed {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+span.series .divider,
+span.series .position {
+  color: var(--cc-ink);
+}
+
+.statistics .index li:nth-of-type(even) {
+  background: var(--cc-pink);
+  border-bottom: 1px dotted var(--cc-border);
+  border-top: 1px dotted var(--cc-border);
+}
+
+.bookmark .user {
+  background-color: var(--cc-blue);
+  border: 1px dotted var(--cc-border);
+}
+
+.bookmark .user .byline {
+  background: transparent;
+  border: 0;
+}
+
+#main .bookmark .count a,
+#main .bookmark .count a:link,
+#main .bookmark .count a:visited {
+  color: var(--cc-violet);
+}
+
+#main .bookmark .count a:hover,
+#main .bookmark .count a:link:hover,
+#main .bookmark .count a:visited:hover {
+  background: var(--cc-pink);
+  border: 0;
+  color: var(--cc-ink);
+}
+
+.toggled form,
+.dynamic form {
+  background-color: var(--cc-blue);
+  border: 1px solid var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+.bookmark .dynamic {
+  background: inherit;
+}
+
+.toggled form p.footnote,
+.dynamic form p.footnote {
+  color: var(--cc-violet);
+  padding: 0 0 15px;
+}
+
+.toggled form .autocomplete li.added,
+.dynamic form .autocomplete li.added {
+  color: var(--cc-violet);
+}
+
+.picture .header {
+  border-bottom: 0;
+}
+
+dl.subscription {
+  border: 1px solid var(--cc-border);
+}
+
+dl.subscription dt {
+  background: var(--cc-blue);
+  padding: 10px;
+}
+
+/* comments & thread layout */
+div.comment,
+li.comment {
+  border: 1px solid var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.comment fieldset {
+  border-color: transparent;
+}
+
+.comment div.icon {
+  background: var(--cc-lavender);
+  border-bottom: 0;
+  margin-right: 1em;
+}
+
+#main .comment div.icon a:hover,
+#main .comment div.icon a:link:hover,
+#main .comment div.icon a:visited:hover {
+  background: none;
+  border: 0;
+}
+
+.comment h4.byline {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+#main .comment h4.byline a,
+#main .comment h4.byline a:link,
+#main .comment h4.byline a:visited {
+  color: var(--cc-violet);
+}
+
+#main .comment h4.byline a:hover,
+#main .comment h4.byline a:link:hover,
+#main .comment h4.byline a:visited:hover {
+  background: var(--cc-pink-deep);
+  color: var(--cc-ink);
+}
+
+/* notices, alerts & popups */
+.notice,
+form .notice,
+.comment_notice,
+.kudos_notice,
+ul.notes,
+.caution,
+.error,
+.comment_error,
+.kudos_error,
+.alert.flash {
+  background: var(--cc-pink);
+  border-color: var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+#main .notice a,
+#main .comment_notice a,
+#main .kudos_notice a,
+#main ul.notes a,
+#main .caution a,
+#main .error a,
+#main .comment_error a,
+#main .kudos_error a,
+#main .alert.flash a {
+  color: var(--cc-violet);
+}
+
+#main .notice a:hover,
+#main .notice a:focus,
+#main .comment_notice a:hover,
+#main .kudos_notice a:hover,
+#main ul.notes a:hover,
+#main .caution a:hover,
+#main .error a:hover,
+#main .comment_error a:hover,
+#main .kudos_error a:hover,
+#main .alert.flash a:hover {
+  background: var(--cc-pink-deep);
+  color: var(--cc-ink);
+}
+
+#modal {
+  background: var(--cc-blue);
+  border: 10px solid var(--cc-border);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+#modal .content,
+#modal .content dl {
+  background: var(--cc-blue);
+  border-color: var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.search [role="tooltip"] {
+  background: var(--cc-blue);
+  border: 1px solid var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.ui-sortable li,
+.ui-sortable li:hover {
+  background: none;
+  border: 1px solid var(--cc-border);
+  box-shadow: none;
+}
+
+#ui-datepicker-div {
+  background: var(--cc-pink);
+  border: 1px solid var(--cc-ink);
+  box-shadow: none;
+  color: var(--cc-ink);
+}
+
+.ui-datepicker-header,
+.ui-datepicker-title {
+  color: var(--cc-ink);
+}
+
+.ui-datepicker table {
+  background: var(--cc-pink);
+}
+
+.ui-datepicker thead {
+  border: 0;
+}
+
+#ui-datepicker-div .ui-datepicker-header a:hover,
+#ui-datepicker-div .ui-datepicker-header a:link:hover,
+#ui-datepicker-div .ui-datepicker-header a:visited:hover {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+.ui-datepicker th {
+  background-color: var(--cc-pink-deep);
+  border-color: var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.ui-datepicker td {
+  background: var(--cc-cream);
+  border: 1px solid var(--cc-border);
+}
+
+.ui-datepicker tr:hover,
+.ui-datepicker td:hover {
+  background: var(--cc-pink-deep);
+}
+
+#ui-datepicker-div td a,
+#ui-datepicker-div td a:link,
+#ui-datepicker-div td a:visited {
+  color: var(--cc-violet);
+}
+
+#ui-datepicker-div td a:hover,
+#ui-datepicker-div td a:link:hover,
+#ui-datepicker-div td a:visited:hover {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+#main .announcement .action {
+  color: var(--cc-red);
+}
+
+#main .splash .favorite a,
+#main .splash .favorite a:link,
+#main .splash .favorite a:visited,
+#main .splash .favorite li:nth-of-type(odd) a,
+#main .splash .favorite li:nth-of-type(odd) a:link,
+#main .splash .favorite li:nth-of-type(odd) a:visited {
+  background-color: var(--cc-pink);
+  border-bottom: 1px dotted var(--cc-border);
+  color: var(--cc-ink);
+}
+
+#main .splash .favorite a:hover,
+#main .splash .favorite a:link:hover,
+#main .splash .favorite a:visited:hover,
+#main .splash .favorite li:nth-of-type(odd) a:hover,
+#main .splash .favorite li:nth-of-type(odd) a:link:hover,
+#main .splash .favorite li:nth-of-type(odd) a:visited:hover {
+  background-color: var(--cc-blue);
+  border-bottom: 1px dotted var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.splash .news li,
+.splash .module h3 {
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.splash .module h3 {
+  color: var(--cc-red);
+}
+
+ul.cloud {
+  background: linear-gradient(90deg, rgba(212, 115, 172, 0.18), rgba(197, 135, 218, 0.18), rgba(51, 95, 175, 0.16)), var(--cc-blue);
+  border: 1px solid var(--cc-border);
+  border-top: 4px solid #c587da;
+  color: var(--cc-ink);
+  max-width: 95%;
+  padding: 10px;
+}
+
+#main ul.cloud a,
+#main ul.cloud a:link,
+#main ul.cloud a:visited {
+  border: inherit;
+  color: var(--cc-ink);
+}
+
+#main ul.cloud a:hover,
+#main ul.cloud a:link:hover,
+#main ul.cloud a:visited:hover {
+  background-color: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+/* dashboard & footer */
+#dashboard {
+  background: var(--cc-blue);
+  border: 0;
+  color: var(--cc-ink);
+  font-size: 95%;
+  margin-top: 15px;
+  padding: 1em;
+}
+
+#dashboard a {
+  background: transparent;
+  border: 0;
+  color: var(--cc-ink);
+}
+
+#dashboard.own {
+  background: var(--cc-blue);
+  color: var(--cc-ink);
+}
+
+#dashboard .current a,
+#dashboard .current a:link,
+#dashboard .current a:visited,
+#dashboard .current span {
+  background: transparent;
+  color: var(--cc-cream);
+}
+
+#dashboard ul {
+  border-top: 0;
+}
+
+#dashboard a:hover,
+#dashboard a:link:hover,
+#dashboard a:visited:hover {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+#dashboard .secondary {
+  background: var(--cc-cream);
+  border: 1px solid var(--cc-border);
+}
+
+#dashboard .secondary a {
+  margin: 5px;
+}
+
+#dashboard .secondary a:hover,
+#dashboard .secondary a:link:hover,
+#dashboard .secondary a:visited:hover {
+  background: var(--cc-pink);
+  color: var(--cc-ink);
+}
+
+#footer {
+  background: var(--cc-pink);
+  border-top: 2px solid var(--cc-border);
+  color: var(--cc-ink);
+}
+
+#footer .heading,
+#footer a,
+#footer a:link,
+#footer a:visited {
+  background: transparent;
+  color: var(--cc-ink);
+}
+
+#footer button {
+  background: transparent;
+  border: 0;
+  color: var(--cc-ink);
+}
+
+#footer a:hover,
+#footer a:focus {
+  background: var(--cc-pink-deep);
+  color: var(--cc-ink);
+}
+
+#footer ul.navigation.actions::after {
+  content: "Cotton Candy by Geekly (Genly)";
+  color: var(--cc-violet);
+  float: right;
+  font-size: 0.9em;
+  margin-top: 65px;
+}
+
+/* image set from the original skin */
+.required-tags .rating-general-audience {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -50px -25px;
+}
+
+.required-tags .rating-explicit {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -25px -25px;
+}
+
+.required-tags .rating-mature {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -75px -25px;
+}
+
+.required-tags .rating-notrated,
+.required-tags .category-none,
+.required-tags .warning-no,
+.status .count {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -150px 0;
+}
+
+.required-tags .rating-teen {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -25px;
+}
+
+.required-tags .category-femslash {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -25px 0;
+}
+
+.required-tags .category-gen {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -50px 0;
+}
+
+.required-tags .category-slash {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 0;
+}
+
+.required-tags .category-het {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -75px 0;
+}
+
+.required-tags .category-multi {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -100px 0;
+}
+
+.required-tags .category-other {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -125px 0;
+}
+
+.required-tags .complete-no {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -100px -25px;
+}
+
+.required-tags .complete-yes {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -175px -25px;
+}
+
+.required-tags .warning-yes {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -150px -25px;
+}
+
+.required-tags .warning-choosenotto {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -125px -25px;
+}
+
+.required-tags .external-work {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -75px -50px;
+}
+
+.status .private .text {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -175px -50px;
+}
+
+.status .public {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -125px -50px;
+}
+
+.status .hidden {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -150px -50px;
+}
+
+.status .rec {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -100px -50px;
+}
+
+.index .skins .icon {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -580px;
+}
+
+.index .mystery .icon {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -110px -525px;
+}
+
+.index .tag .icon,
+.index .tagset .icon {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -55px -580px;
+}
+
+.tag .primary .icon,
+.tagset .primary .icon {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -275px;
+}
+
+.comment .icon .anonymous {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -735px;
+}
+
+.comment .icon .visitor {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -635px;
+}
+
+.abbreviated .icon .anonymous {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat -75px -450px;
+}
+
+.abbreviated .icon .visitor {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -450px;
+}
+
+.skins .primary .icon {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 0 -175px;
+}
+
+.admin .primary .icon {
+  background: url("https://genly.org/wp-content/uploads/2026/04/imageset-cottoncandy.png") no-repeat 100px -75px;
+}
+
+/* mobile & responsive adjustments */
+@media (max-width: 700px) {
+  #header .heading {
+    float: none;
+    padding-bottom: 0.25em;
+    text-align: center;
+  }
+
+  #header .heading a {
+    font-size: 1.5em;
+  }
+
+  #header .primary > li:first-of-type {
+    margin-left: 0;
+  }
+
+  #header h2.collections {
+    height: auto;
+  }
+
+  #dashboard {
+    padding: 0.75em;
+  }
+
+  #main .actions a,
+  #main .actions button,
+  #main input[type="submit"],
+  #main button {
+    padding: 0.35em 0.55em;
+  }
+
+  #footer ul.navigation.actions::after {
+    float: none;
+    display: block;
+    margin: 0.75em 0 0;
+    text-align: center;
+  }
+}

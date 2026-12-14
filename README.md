@@ -32,6 +32,7 @@ Not sure which skin you want? Open **[preview.html](https://strawberrymaster.git
 | :--- | :--- | :--- |
 | **Backrooms** | Inspired by the movie of same name | [`skins/backrooms.css`](skins/backrooms.css) |
 | **Blueberries** | No actual blueberries, but a nice blue palette | [`skins/blueberries.css`](skins/blueberries.css) |
+| **Cotton Candy** | Soft cream, violet and pink palette adapted from Geekly's Ellipsus Cotton Candy | [`skins/cottoncandy.css`](skins/cottoncandy.css) |
 | **Dune** | Beige-ish forest hill under a pale moon | [`skins/dune.css`](skins/dune.css) |
 | **Facebook** | Based off the original thefacebook palette | [`skins/facebook.css`](skins/facebook.css) |
 | **Fileteado Porteño** | Ornate Argentine fileteado frames | [`skins/fileteado.css`](skins/fileteado.css) |
