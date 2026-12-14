@@ -1,7 +1,9 @@
 /* Flags possible LLM chat-interface markup in a work with a caution notice
+ * based off https://docs.google.com/document/d/1EjpI2OO3GGz4gDRuUe2LPmrYMK9U4BGb5C8Obx_LHz4/preview and other 'AI detector' skins
  * @author: StrawberryMaster
  */
 
+/* markup notice */
 body:has(#chapters .userstuff .ds-markdown-paragraph) #workskin::before,
 body:has(#chapters .userstuff .ds-markdown) #workskin::before,
 body:has(#chapters .userstuff .ds-message) #workskin::before,
@@ -19,7 +21,7 @@ body:has(#chapters .userstuff .font-anthropic-sans) #workskin::before,
 body:has(#chapters .userstuff .font-anthropic-serif) #workskin::before,
 body:has(#chapters .userstuff .font-anthropic-mono) #workskin::before,
 body:has(#chapters .userstuff .font-user-message) #workskin::before {
-  content: "Notice: This body of work contains HTML tags or classes occasionally associated with large language model (LLM) interfaces. This does not necessarily mean the content was partially or fully written with their assistance, as false positives can occur with certain editors, converters, or generic class names. Please keep this in mind and proceed at your own discretion.";
+  content: "Notice: This body of work contains HTML tags or classes occasionally associated with large language model (LLM) interfaces. This does not necessarily mean the content was partially or fully written with their assistance, as false positives can occur with certain editors, converters, or generic class names. For your consideration, these tags have been highlighted in amber for model-specific classes, or slate for more generic classes. Please keep this in mind and proceed at your own discretion.";
   display: block;
   margin: 0 0 1.25em 0;
   padding: 0.75em 1em;
@@ -32,3 +34,98 @@ body:has(#chapters .userstuff .font-user-message) #workskin::before {
   font-size: 0.9em;
   line-height: 1.45;
 }
+
+/* generic/possible false positives */
+#chapters .userstuff .ds-markdown,
+#chapters .userstuff .ds-message,
+#chapters .userstuff .ds-flex,
+#chapters .userstuff .ds-button,
+#chapters .userstuff [data-ds-dark-theme],
+#chapters .userstuff .font-user-message {
+  background-color: rgba(100, 116, 139, 0.08);
+  border-left: 3px solid rgba(100, 116, 139, 0.45);
+  padding-left: 0.65em;
+}
+
+/* LLM-specific classes */
+#chapters .userstuff .ds-markdown-paragraph,
+#chapters .userstuff .ds-assistant-message-main-content,
+#chapters .userstuff .ds-think-content,
+#chapters .userstuff .ds-collapsible-text,
+#chapters .userstuff .ds-collapsible-text-toggle-button,
+#chapters .userstuff .font-claude-response-body,
+#chapters .userstuff .font-claude-response,
+#chapters .userstuff .font-claude-message,
+#chapters .userstuff .font-anthropic-sans,
+#chapters .userstuff .font-anthropic-serif,
+#chapters .userstuff .font-anthropic-mono {
+  background-color: rgba(181, 137, 46, 0.08);
+  border-left: 3px solid rgba(156, 122, 56, 0.55);
+  padding-left: 0.65em;
+}
+
+/* show the matched class name on hover */
+#chapters .userstuff .ds-markdown:hover::after,
+#chapters .userstuff .ds-message:hover::after,
+#chapters .userstuff .ds-flex:hover::after,
+#chapters .userstuff .ds-button:hover::after,
+#chapters .userstuff [data-ds-dark-theme]:hover::after,
+#chapters .userstuff .font-user-message:hover::after,
+#chapters .userstuff .ds-markdown-paragraph:hover::after,
+#chapters .userstuff .ds-assistant-message-main-content:hover::after,
+#chapters .userstuff .ds-think-content:hover::after,
+#chapters .userstuff .ds-collapsible-text:hover::after,
+#chapters .userstuff .ds-collapsible-text-toggle-button:hover::after,
+#chapters .userstuff .font-claude-response-body:hover::after,
+#chapters .userstuff .font-claude-response:hover::after,
+#chapters .userstuff .font-claude-message:hover::after,
+#chapters .userstuff .font-anthropic-sans:hover::after,
+#chapters .userstuff .font-anthropic-serif:hover::after,
+#chapters .userstuff .font-anthropic-mono:hover::after {
+  font-size: 0.75em;
+  font-style: normal;
+  font-weight: normal;
+  margin-left: 0.4em;
+  padding: 0.05em 0.35em;
+  border-radius: 3px;
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+}
+
+/* amber pill override for LLM-specific classes */
+#chapters .userstuff .ds-markdown-paragraph:hover::after,
+#chapters .userstuff .ds-assistant-message-main-content:hover::after,
+#chapters .userstuff .ds-think-content:hover::after,
+#chapters .userstuff .ds-collapsible-text:hover::after,
+#chapters .userstuff .ds-collapsible-text-toggle-button:hover::after,
+#chapters .userstuff .font-claude-response-body:hover::after,
+#chapters .userstuff .font-claude-response:hover::after,
+#chapters .userstuff .font-claude-message:hover::after,
+#chapters .userstuff .font-anthropic-sans:hover::after,
+#chapters .userstuff .font-anthropic-serif:hover::after,
+#chapters .userstuff .font-anthropic-mono:hover::after {
+  background-color: #f7f4eb;
+  color: #3d321c;
+  border: 1px solid #d5ccb4;
+}
+
+/* individual class labels */
+#chapters .userstuff .ds-markdown:hover::after { content: "[.ds-markdown]"; }
+#chapters .userstuff .ds-message:hover::after { content: "[.ds-message]"; }
+#chapters .userstuff .ds-flex:hover::after { content: "[.ds-flex]"; }
+#chapters .userstuff .ds-button:hover::after { content: "[.ds-button]"; }
+#chapters .userstuff [data-ds-dark-theme]:hover::after { content: "[data-ds-dark-theme]"; }
+#chapters .userstuff .font-user-message:hover::after { content: "[.font-user-message]"; }
+
+#chapters .userstuff .ds-markdown-paragraph:hover::after { content: "[.ds-markdown-paragraph]"; }
+#chapters .userstuff .ds-assistant-message-main-content:hover::after { content: "[.ds-assistant-message-main-content]"; }
+#chapters .userstuff .ds-think-content:hover::after { content: "[.ds-think-content]"; }
+#chapters .userstuff .ds-collapsible-text:hover::after { content: "[.ds-collapsible-text]"; }
+#chapters .userstuff .ds-collapsible-text-toggle-button:hover::after { content: "[.ds-collapsible-text-toggle-button]"; }
+#chapters .userstuff .font-claude-response-body:hover::after { content: "[.font-claude-response-body]"; }
+#chapters .userstuff .font-claude-response:hover::after { content: "[.font-claude-response]"; }
+#chapters .userstuff .font-claude-message:hover::after { content: "[.font-claude-message]"; }
+#chapters .userstuff .font-anthropic-sans:hover::after { content: "[.font-anthropic-sans]"; }
+#chapters .userstuff .font-anthropic-serif:hover::after { content: "[.font-anthropic-serif]"; }
+#chapters .userstuff .font-anthropic-mono:hover::after { content: "[.font-anthropic-mono]"; }
