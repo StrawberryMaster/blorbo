@@ -8,6 +8,8 @@ Some skins here are brand new, some were made from workskins, and others were ad
 
 If you have a skin you'd like to share, feel free to [submit it](https://github.com/StrawberryMaster/blorbo/issues) by creating a new issue. I'll be happy to review and merge it! Feel free to use it as well for reporting bugs or suggesting improvements.
 
+For how accessibility is handled here, see the [accessibility statement](https://github.com/StrawberryMaster/blorbo/blob/main/ACCESSIBILITY.md). Licensing details and credits for original and adapted files are in [LICENSE.md](https://github.com/StrawberryMaster/blorbo/blob/main/LICENSE.md).
+
 And if you like this project, please consider [starring it](https://github.com/StrawberryMaster/blorbo) on GitHub!
 
 ## How to use a skin
