@@ -69,6 +69,7 @@ Not sure which skin you want? Open **[preview.html](https://strawberrymaster.git
 | **Denim** | Shades of blue and gray, quite comfortable | [`skins/denim.css`](skins/denim.css) |
 | **Gen X Soft Club** | Moody indigo and violet with acid-lime accents | [`skins/genxsoftclub.css`](skins/genxsoftclub.css) |
 | **Gilded** | Black and gold, lit by an ornate gilded banner | [`skins/gilded.css`](skins/gilded.css) |
+| **Grojband** | I still remember this! | [`skins/grojband.css`](skins/grojband.css) |
 | **Mocha** | It's brown. All of it | [`skins/mocha.css`](skins/mocha.css) |
 | **Purple** | Very, uh, dark purpled. Not bad | [`skins/purple.css`](skins/purple.css) |
 | **Seventeen** | OTW's 17th anniversary skin, with some patches | [`skins/seventeen.css`](skins/seventeen.css) |
