@@ -47,6 +47,7 @@ Not sure which skin you want? Open **[preview.html](https://strawberrymaster.git
 | **Lagoon** | Fresh aqua/teal theme | [`skins/lagoon.css`](skins/lagoon.css) |
 | **Lilac** | Soft-ish lavender & cream | [`skins/lilac.css`](skins/lilac.css) |
 | **Medieval** | You've seen this one already. | [`skins/medieval.css`](skins/medieval.css) |
+| **Modern Purple** | Accessible refresh of ModernArchive's clean light-purple palette | [`skins/modernpurple.css`](skins/modernpurple.css) |
 | **Moss** | A muted forest-green theme | [`skins/moss.css`](skins/moss.css) |
 | **Neapolitan** | Strawberry, vanilla & chocolate ice-cream palette with polka dots | [`skins/neapolitan.css`](skins/neapolitan.css) |
 | **Pinstripe** | Has a diagonal pinstripe | [`skins/pinstripe.css`](skins/pinstripe.css) |
